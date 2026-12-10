@@ -1,0 +1,45 @@
+name: Build Plugin
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Setup JDK 25
+      uses: actions/setup-java@v6
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v6
+
+    - name: Build
+      run: |
+        chmod +x gradlew
+        ./gradlew shadowJar
+
+    - name: Rename JAR
+      run: |
+        YML=src/main/resources/plugin.yml
+        NAME=$(yq -r '.name' "$YML")
+        VERSION=$(yq -r '.version' "$YML")
+        JAR=$(ls -S build/libs/*.jar | grep -vE -- '-(sources|javadoc|plain|dev)\.jar$' | head -n 1)
+        mkdir -p dist
+        cp "$JAR" "dist/${NAME,,}-$VERSION.jar"
+
+    - name: Upload archifact
+      uses: actions/upload-artifact@v7
+      with:
+        path: dist/*.jar
+        archive: false
+        if-no-files-found: error
