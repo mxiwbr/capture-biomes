@@ -8,16 +8,17 @@
 [![License](https://img.shields.io/badge/License-GPLv3-lightgrey)](https://www.gnu.org/licenses/gpl-3.0.en.html#license-text)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Yes-brightgreen)](https://opensource.org/)
 [![Modrinth](https://img.shields.io/badge/Available%20on-Modrinth-00AF5C?logo=modrinth)](https://modrinth.com/project/capture-biomes)
+[![Available on GitHub](https://img.shields.io/badge/Available_on-GitHub-181717?logo=github&logoColor=white)](https://github.com/mxiwbr/capture-biomes)
 
 Ever dreamed of bringing a snowy tundra to your sunny desert world? Or maybe turn your forest into a swampy wonderland?  
 With **Capture Biomes**, you can bottle up any biome and unleash it anywhere –
 reshape your own Minecraft world exactly the way you want!
 
 ## Features
-🧪 Capture any biome in a **Biome Potion** using a Beacon  
-🎨 Potion colors, names, and descriptions match the captured biome  
-📏 Bigger Biome Potions depending on the Beacon pyramid size  
-⚙️ Full configuration support in the `config.yml`
+- Capture any biome in a **Biome Potion** using a Beacon  
+- Potion colors, names, and descriptions match the captured biome  
+- Bigger Biome Potions depending on the Beacon pyramid size  
+- Full configuration support in the `config.yml`
 
 ## Usage
 1. Place a Beacon and power it with the usual pyramid
@@ -176,6 +177,15 @@ Nether and End biomes as well as custom biomes and dimensions are currently not 
 
 #### 🔘 Other
 `Mushroom Fields` (disabled by default, configurable in config)
+
+## Tip: Pair it with SnowMelt
+
+CaptureBiomes works great together with [SnowMelt](https://modrinth.com/plugin/snowmelt), for realistic seasons. In vanilla, snow never melts in daylight. SnowMelt changes that, except in frozen biomes:
+
+* **Winter:** Release a frozen biome (e.g. `snowy_plains` or `snowy_taiga`) over your build. The snow stays all day.
+* **Summer:** Release a half-cold biome (e.g. `taiga`) again. Snow only falls at higher altitudes (e.g. on tall builds) and starts to melt in daylight.
+
+Check which biome is active at your position with `/biome`.
 
 ## Help
 If you need any help, please feel free to open an issue: [Open an issue](https://github.com/mxiwbr/capture-biomes/issues)
