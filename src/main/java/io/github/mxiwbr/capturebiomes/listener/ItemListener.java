@@ -3,14 +3,18 @@ package io.github.mxiwbr.capturebiomes.listener;
 import io.github.mxiwbr.capturebiomes.services.BeaconRitualService;
 import io.github.mxiwbr.capturebiomes.CaptureBiomes;
 import io.github.mxiwbr.capturebiomes.utils.ItemUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Beacon;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.ItemSpawnEvent;
+
+import java.util.UUID;
 
 /**
  * Listener Class for Item Events
@@ -28,6 +32,10 @@ public class ItemListener implements Listener {
 
         // The item that triggered this event
         Item item = event.getEntity();
+
+        // The player hat dropped the item
+        UUID throwerId = event.getEntity().getThrower();
+        Player thrower = (throwerId != null) ? Bukkit.getPlayer(throwerId) : null;
 
         // Cancel if the item is not the trigger item
         if (item.getItemStack().getType() != CaptureBiomes.CONFIG.getTriggerItem()) { return; }
@@ -61,7 +69,7 @@ public class ItemListener implements Listener {
             // Cancel if there are not enough xp-bottles
             if (itemAmount < requiredBottleAmount) { return; }
 
-            BeaconRitualService.startBeaconRitual(location, item, requiredBottleAmount, beacon, tier);
+            BeaconRitualService.startBeaconRitual(thrower, location, item, requiredBottleAmount, beacon, tier);
 
         });
     }

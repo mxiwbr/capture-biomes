@@ -1,6 +1,7 @@
 package io.github.mxiwbr.capturebiomes.services;
 
 import io.github.mxiwbr.capturebiomes.CaptureBiomes;
+import io.github.mxiwbr.capturebiomes.registries.AdvancementRegistry;
 import io.github.mxiwbr.capturebiomes.utils.BiomeUtils;
 import io.github.mxiwbr.capturebiomes.factories.ItemFactory;
 import io.github.mxiwbr.capturebiomes.utils.ConsoleUtils;
@@ -27,7 +28,7 @@ public class BeaconRitualService {
      * @param item the item which is dropped on the beacon (xp bottles)
      * @param requiredBottleAmount the amount of required bottles for the ritual
      */
-    public static void startBeaconRitual(Location location, Item item, int requiredBottleAmount, Beacon beacon, int beaconTier) {
+    public static void startBeaconRitual(Player thrower, Location location, Item item, int requiredBottleAmount, Beacon beacon, int beaconTier) {
 
         // the world in which the ritual takes place
         // not supported: nether, end, custom
@@ -111,6 +112,9 @@ public class BeaconRitualService {
                 player.sendBlockChange(beacon.getLocation(), Material.BEACON.createBlockData());
             }
         }
+
+        // Grant advancement
+        if (thrower != null) { AdvancementRegistry.getBiomeHunterAdv().grant(thrower); }
 
         // Record biome capture in bStats chart
         CaptureBiomes.INSTANCE.recordBiomeCapture(WordUtils.capitalizeFully(biome.getKey().getKey().replace("_", " ")));

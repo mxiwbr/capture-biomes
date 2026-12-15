@@ -1,5 +1,8 @@
 package io.github.mxiwbr.capturebiomes;
 
+import com.fren_gor.ultimateAdvancementAPI.AdvancementMain;
+import com.fren_gor.ultimateAdvancementAPI.UltimateAdvancementAPI;
+import com.fren_gor.ultimateAdvancementAPI.database.impl.SQLite;
 import io.github.mxiwbr.capturebiomes.config.Config;
 import io.github.mxiwbr.capturebiomes.listener.EntityListener;
 import io.github.mxiwbr.capturebiomes.listener.ItemListener;
@@ -9,6 +12,7 @@ import io.github.mxiwbr.capturebiomes.utils.ConsoleUtils;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.AdvancedPie;
 import org.bukkit.plugin.java.JavaPlugin;
+import java.io.File;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -23,11 +27,24 @@ public final class CaptureBiomes extends JavaPlugin {
     public static Logger LOGGER;
     public static CaptureBiomes INSTANCE;
     public static Config CONFIG;
+
+    // AdvancementAPI
+    private AdvancementMain advancementMain;
+    public static UltimateAdvancementAPI advancementAPI;
+
     public static boolean newVersionAvailable = false;
     private final Map<String, Integer> capturedBiomeCounts = new ConcurrentHashMap<>();
 
     public void recordBiomeCapture(String biomeName) {
         capturedBiomeCounts.merge(biomeName, 1, Integer::sum);
+    }
+
+    @Override
+    public void onLoad() {
+
+        advancementMain = new AdvancementMain(this);
+        advancementMain.load();
+
     }
 
     // Called when the plugin is enabled
@@ -50,6 +67,9 @@ public final class CaptureBiomes extends JavaPlugin {
         // Set logger object to log from other classes
         LOGGER = getLogger();
         log("Enabled!", ConsoleUtils.LogType.INFO);
+
+        advancementMain.enable(() -> new SQLite(advancementMain, new File(getDataFolder(), "advancements.db")));
+        advancementAPI = UltimateAdvancementAPI.getInstance(this);
 
         // bStats - only if enabled in config (default)
         if (CONFIG.isBstatsEnabled()) {
@@ -96,5 +116,10 @@ public final class CaptureBiomes extends JavaPlugin {
 
         CommandRegistry.registerCommands();
 
+    }
+
+    @Override
+    public void onDisable() {
+        advancementMain.disable();
     }
 }

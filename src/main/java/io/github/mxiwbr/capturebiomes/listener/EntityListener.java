@@ -1,7 +1,9 @@
 package io.github.mxiwbr.capturebiomes.listener;
 
+import com.fren_gor.ultimateAdvancementAPI.events.PlayerLoadingCompletedEvent;
 import io.github.mxiwbr.capturebiomes.CaptureBiomes;
 import io.github.mxiwbr.capturebiomes.factories.ParticleFactory;
+import io.github.mxiwbr.capturebiomes.registries.AdvancementRegistry;
 import io.github.mxiwbr.capturebiomes.services.UpdateService;
 import io.github.mxiwbr.capturebiomes.utils.BiomeUtils;
 import io.github.mxiwbr.capturebiomes.utils.BlockUtils;
@@ -159,6 +161,15 @@ public class EntityListener implements Listener {
         if (player.isOp() && CaptureBiomes.newVersionAvailable) {
             UpdateService.sendUpdateMessageToPlayer(player);
         }
+
+    }
+
+    @EventHandler
+    public void onPlayerAdvancementApiLoadingCompleted(PlayerLoadingCompletedEvent event) {
+
+        Player player = event.getPlayer();
+        AdvancementRegistry.getAdvancementTab().showTab(player);
+        AdvancementRegistry.getRootAdvancement().grant(player);
 
     }
 
