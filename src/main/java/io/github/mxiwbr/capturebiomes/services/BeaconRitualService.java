@@ -114,7 +114,7 @@ public class BeaconRitualService {
         }
 
         // Grant advancement
-        if (thrower != null) { AdvancementRegistry.getBiomeHunterAdv().grant(thrower); }
+        if (thrower != null) { AdvancementRegistry.getBiomeHunterAdvancement().grant(thrower); }
 
         // Record biome capture in bStats chart
         CaptureBiomes.INSTANCE.recordBiomeCapture(WordUtils.capitalizeFully(biome.getKey().getKey().replace("_", " ")));

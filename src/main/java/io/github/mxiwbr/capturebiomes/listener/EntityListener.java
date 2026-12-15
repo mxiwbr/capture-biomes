@@ -10,6 +10,7 @@ import io.github.mxiwbr.capturebiomes.utils.BlockUtils;
 import io.github.mxiwbr.capturebiomes.utils.ConsoleUtils;
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
+import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
@@ -23,7 +24,10 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.projectiles.ProjectileSource;
 import org.bukkit.util.BoundingBox;
+
+import java.util.UUID;
 
 import static io.github.mxiwbr.capturebiomes.CaptureBiomes.CONFIG;
 import static io.github.mxiwbr.capturebiomes.utils.ConsoleUtils.log;
@@ -43,6 +47,10 @@ public class EntityListener implements Listener {
         // The potion that triggered the event
         ThrownPotion potionEntity = event.getEntity();
         ItemStack potionItem = potionEntity.getItem();
+
+        // The player hat dropped the item
+        UUID throwerId = event.getEntity().getOwnerUniqueId();
+        Player thrower = (throwerId != null) ? Bukkit.getPlayer(throwerId) : null;
 
         if (!CONFIG.isDispensersAllowed() && !(potionEntity.getShooter() instanceof Player)) {
 
@@ -149,6 +157,9 @@ public class EntityListener implements Listener {
 
         // Refresh affected chunks for players to see the biome change instantly
         BlockUtils.refreshChunksFromBoundingBox(boundingBox, world);
+
+        // Grant advancement
+        if (thrower != null) { AdvancementRegistry.getBiomeSmugglerAdvancement().grant(thrower); }
 
         log("A biome of type " + biome.getKey().getKey() + " with size " + size + " x " + size + " was created at center " + potionEntity.getLocation(), ConsoleUtils.LogType.ADDITIONAL_INFO);
 

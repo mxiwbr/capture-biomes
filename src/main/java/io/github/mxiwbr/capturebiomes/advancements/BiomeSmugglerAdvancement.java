@@ -5,9 +5,9 @@ import com.fren_gor.ultimateAdvancementAPI.advancement.BaseAdvancement;
 import com.fren_gor.ultimateAdvancementAPI.advancement.display.AdvancementDisplay;
 import org.jetbrains.annotations.NotNull;
 
-public class BiomeHunterAdv extends BaseAdvancement {
+public class BiomeSmugglerAdvancement extends BaseAdvancement {
 
-    public BiomeHunterAdv(@NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent) {
+    public BiomeSmugglerAdvancement(@NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent) {
         super(key, display, parent);
     }
 }

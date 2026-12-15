@@ -5,7 +5,8 @@ import com.fren_gor.ultimateAdvancementAPI.advancement.RootAdvancement;
 import com.fren_gor.ultimateAdvancementAPI.advancement.display.AdvancementDisplay;
 import com.fren_gor.ultimateAdvancementAPI.advancement.display.AdvancementFrameType;
 import io.github.mxiwbr.capturebiomes.CaptureBiomes;
-import io.github.mxiwbr.capturebiomes.advancements.BiomeHunterAdv;
+import io.github.mxiwbr.capturebiomes.advancements.BiomeHunterAdvancement;
+import io.github.mxiwbr.capturebiomes.advancements.BiomeSmugglerAdvancement;
 import lombok.Getter;
 import org.bukkit.Material;
 
@@ -18,14 +19,17 @@ public class AdvancementRegistry {
     private static RootAdvancement rootAdvancement;
 
     @Getter
-    private static BiomeHunterAdv biomeHunterAdv;
+    private static BiomeHunterAdvancement biomeHunterAdvancement;
+
+    @Getter
+    private static BiomeSmugglerAdvancement biomeSmugglerAdvancement;
 
     public static void registerAdvancements() {
 
         advancementTab = CaptureBiomes.advancementAPI.createAdvancementTab("capturebiomes");
 
         // Create root adv
-        AdvancementDisplay rootDispl = new AdvancementDisplay(
+        AdvancementDisplay rootDisplay = new AdvancementDisplay(
                 Material.LINGERING_POTION,
                 "Capture Biomes",
                 AdvancementFrameType.TASK,
@@ -35,9 +39,9 @@ public class AdvancementRegistry {
                 0,
                 "Capture biomes in bottles"
         );
-        rootAdvancement = new RootAdvancement(advancementTab, "root", rootDispl, "textures/block/cherry_leaves.png");
+        rootAdvancement = new RootAdvancement(advancementTab, "root", rootDisplay, "textures/block/cherry_leaves.png");
 
-        AdvancementDisplay biomeHunterDispl = new AdvancementDisplay(
+        AdvancementDisplay biomeHunterDisplay = new AdvancementDisplay(
                 Material.EXPERIENCE_BOTTLE,
                 "Biome Hunter",
                 AdvancementFrameType.TASK,
@@ -47,9 +51,21 @@ public class AdvancementRegistry {
                 0,
                 "Capture your first biome"
         );
-        biomeHunterAdv = new BiomeHunterAdv("biome_hunter", biomeHunterDispl, rootAdvancement);
+        biomeHunterAdvancement = new BiomeHunterAdvancement("biome_hunter", biomeHunterDisplay, rootAdvancement);
 
-        advancementTab.registerAdvancements(rootAdvancement, biomeHunterAdv);
+        AdvancementDisplay biomeSmugglerDisplay = new AdvancementDisplay(
+                Material.GLASS_BOTTLE,
+                "Biome Smuggler",
+                AdvancementFrameType.TASK,
+                true,
+                true,
+                1,
+                0,
+                "Release your first biome"
+        );
+        biomeSmugglerAdvancement = new BiomeSmugglerAdvancement("biome_smuggler", biomeSmugglerDisplay, rootAdvancement);
+
+        advancementTab.registerAdvancements(rootAdvancement, biomeHunterAdvancement, biomeSmugglerAdvancement);
 
     }
 
