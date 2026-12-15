@@ -9,6 +9,7 @@ import io.github.mxiwbr.capturebiomes.utils.ConsoleUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.io.File;
@@ -206,9 +207,10 @@ public class UpdateService {
                                     NamedTextColor.GREEN).decorationIfAbsent(TextDecoration.BOLD, TextDecoration.State.FALSE)));
 
                     if (restart) {
-
-                        CaptureBiomes.INSTANCE.getServer().restart();
-
+                        // wait 5 secs before restart
+                        Bukkit.getScheduler().runTaskLater(CaptureBiomes.INSTANCE, () -> {
+                            CaptureBiomes.INSTANCE.getServer().restart();
+                        }, 100L);
                     }
 
                 } catch (URISyntaxException e) {

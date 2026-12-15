@@ -61,6 +61,8 @@ public class CommandActions {
                 .append(Component.text(" - Enables the plugin", NamedTextColor.WHITE)));
         player.sendMessage(Component.text("/capturebiomes version", NamedTextColor.AQUA)
                 .append(Component.text(" - Shows the current plugin version in the chat and checks for updates", NamedTextColor.WHITE)));
+        player.sendMessage(Component.text("/capturebiomes updates", NamedTextColor.AQUA)
+                .append(Component.text(" - Updates the plugin if a new version is available. The optional parameter 'restart' can be used to automatically restart the server afterwards.", NamedTextColor.WHITE)));
         player.sendMessage(Component.text("/capturebiomes givebiomepotion <biome> <tier>", NamedTextColor.GOLD)
                 .append(Component.text(" - Gives a biome potion", NamedTextColor.WHITE)));
         player.sendMessage(Component.text("/capturebiomes help", NamedTextColor.GRAY)
