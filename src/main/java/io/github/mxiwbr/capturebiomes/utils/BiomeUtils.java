@@ -21,7 +21,7 @@ public class BiomeUtils {
             // snowy biomes
             case "snowy_tundra", "snowy_plains", "snowy_slopes", "snowy_beach", "snowy_taiga", "jagged_peaks", "grove" -> Color.WHITE;
             // icy biomes
-            case "ice_spikes", "frozen_peaks", "frozen_ocean", "frozen_river", "deep_frozen_ocean" -> Color.AQUA;
+            case "ice_spikes", "frozen_peaks", "frozen_ocean", "frozen_river", "deep_frozen_ocean", "ice_caves" -> Color.AQUA;
 
             // hot biomes
             case "desert", "beach" -> Color.YELLOW;
@@ -53,6 +53,7 @@ public class BiomeUtils {
             // caves / underground
             case "lush_caves" -> Color.fromRGB(199, 158, 33);
             case "dripstone_caves" -> Color.fromRGB(129, 98, 85);
+            case "sulfur_caves" -> Color.YELLOW;
             // deep dark, only if enabled in config
             case "deep_dark" -> {
                 if (CaptureBiomes.CONFIG.isEnableDeepDarkBiome()) yield Color.BLACK;
