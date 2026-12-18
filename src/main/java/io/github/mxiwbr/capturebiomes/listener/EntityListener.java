@@ -179,6 +179,7 @@ public class EntityListener implements Listener {
     public void onPlayerAdvancementApiLoadingCompleted(PlayerLoadingCompletedEvent event) {
 
         Player player = event.getPlayer();
+
         AdvancementRegistry.getAdvancementTab().showTab(player);
         AdvancementRegistry.getRootAdvancement().grant(player);
 

@@ -6,6 +6,7 @@ import com.fren_gor.ultimateAdvancementAPI.database.impl.SQLite;
 import io.github.mxiwbr.capturebiomes.config.Config;
 import io.github.mxiwbr.capturebiomes.listener.EntityListener;
 import io.github.mxiwbr.capturebiomes.listener.ItemListener;
+import io.github.mxiwbr.capturebiomes.registries.AdvancementRegistry;
 import io.github.mxiwbr.capturebiomes.registries.CommandRegistry;
 import io.github.mxiwbr.capturebiomes.services.UpdateService;
 import io.github.mxiwbr.capturebiomes.utils.ConsoleUtils;
@@ -70,6 +71,8 @@ public final class CaptureBiomes extends JavaPlugin {
 
         advancementMain.enable(() -> new SQLite(advancementMain, new File(getDataFolder(), "advancements.db")));
         advancementAPI = UltimateAdvancementAPI.getInstance(this);
+
+        AdvancementRegistry.registerAdvancements();
 
         // bStats - only if enabled in config (default)
         if (CONFIG.isBstatsEnabled()) {

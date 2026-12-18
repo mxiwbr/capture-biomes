@@ -24,7 +24,7 @@ dependencies {
     implementation("org.bstats:bstats-bukkit:3.2.1")
 
     // UltimateAdvancementAPI
-    implementation("com.frengor:ultimateadvancementapi-shadeable:2.8.2:mojang-mapped-legacy")
+    implementation("com.frengor:ultimateadvancementapi-shadeable:3.0.0-beta-4:mojang-mapped-legacy")
 
     // string utilities
     implementation("org.apache.commons:commons-text:1.10.0")

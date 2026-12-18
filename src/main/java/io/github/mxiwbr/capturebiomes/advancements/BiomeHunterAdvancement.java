@@ -8,6 +8,6 @@ import org.jetbrains.annotations.NotNull;
 public class BiomeHunterAdvancement extends BaseAdvancement {
 
     public BiomeHunterAdvancement(@NotNull String key, @NotNull AdvancementDisplay display, @NotNull Advancement parent) {
-        super(key, display, parent);
+        super(parent, key, display);
     }
 }
